@@ -78,6 +78,10 @@
     {
       "path": ".zcode-plugin/plugin.json",
       "field": "version"
+    },
+    {
+      "path": ".cookie/integration.json",
+      "field": "version"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "manifest": 1,
+  "name": "cookie-code",
+  "label": "Cookie Code",
+  "version": "2.3.15",
+  "command": ["node", "src/main.mjs"],
+  "panel": true,
+  "conversation": {
+    "id": "COOKIE_CODE_THREAD_ID",
+    "turn": "COOKIE_CODE_TURN_ID",
+    "context": {
+      "acpMcpEntrypoint": "COOKIE_CODE_ACP_MCP_ENTRYPOINT",
+      "acpMcpNode": "COOKIE_CODE_ACP_MCP_NODE",
+      "bin": "COOKIE_CODE_BIN",
+      "cookieHome": "COOKIE_CODE_HOME",
+      "environmentId": "COOKIE_CODE_ENVIRONMENT_ID",
+      "projectId": "COOKIE_CODE_PROJECT_ID"
+    },
+    "envPrefix": "COOKIE_CODE_"
+  }
+}

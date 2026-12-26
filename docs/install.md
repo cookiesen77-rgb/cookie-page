@@ -449,6 +449,15 @@ zcode plugins install adeck@ryugi-dev
 
 Start a fresh ZCode session after installing or updating. `.zcode-plugin/plugin.json` exposes `skills/`, while ZCode loads `hooks/hooks.json` so `hooks/session-start` injects `route` + `references/zcode-tools.md` via `hookSpecificOutput.additionalContext`. Full guide: [README.zcode.md](README.zcode.md).
 
+## Cookie Code
+
+```bash
+npx artideck install --mode full --harness agents
+node /path/to/artideck/.cookie/src/cli.mjs install
+```
+
+Add `http://127.0.0.1:27319/mcp` as a Streamable HTTP MCP server in Cookie Code for the inline panel. `.cookie/` provides both the Artideck integration plugin (`adeck integration add ./.cookie`, routing browser feedback back via `cookie-code thread send`) and the Shape B bootstrap/skill-index helper (`.cookie/harness.mjs` + `references/cookie-harness-tools.md`) for Cookie Code's built-in harness (`cookieHarness` / `wbHarness`). Full guide: [cookie-code.md](cookie-code.md).
+
 ## Writing a new integration
 
 To make the skills load in a new harness, see [porting-to-a-new-harness.md](porting-to-a-new-harness.md). To show artifacts inside an app that runs agents and send feedback back to its conversations, see [integrations.md](integrations.md).
