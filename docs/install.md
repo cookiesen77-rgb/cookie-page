@@ -453,10 +453,10 @@ Start a fresh ZCode session after installing or updating. `.zcode-plugin/plugin.
 
 ```bash
 npx artideck install --mode full --harness agents
-node /path/to/artideck/.cookie/src/cli.mjs install
+node /path/to/artideck/integrations/cookie-code/src/cli.mjs install
 ```
 
-Add `http://127.0.0.1:27319/mcp` as a Streamable HTTP MCP server in Cookie Code for the inline panel. `.cookie/` provides both the Artideck integration plugin (`adeck integration add ./.cookie`, routing browser feedback back via `cookie-code thread send`) and the Shape B bootstrap/skill-index helper (`.cookie/harness.mjs` + `references/cookie-harness-tools.md`) for Cookie Code's built-in harness (`cookieHarness` / `wbHarness`). Full guide: [cookie-code.md](cookie-code.md).
+Add `http://127.0.0.1:27319/mcp` as a Streamable HTTP MCP server in Cookie Code for the inline panel. `integrations/cookie-code/` provides both the Artideck integration plugin (`adeck integration add ./integrations/cookie-code`, routing browser feedback back via `cookie-code thread send`) and the Shape B bootstrap/skill-index helper (`integrations/cookie-code/harness.mjs` + `references/cookie-harness-tools.md`) for Cookie Code's built-in harness (`cookieHarness`). Full guide: [cookie-code.md](cookie-code.md).
 
 ## Writing a new integration
 

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const moduleDir = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(moduleDir, '..');
+const repoRoot = path.resolve(moduleDir, '..', '..');
 const bundledSkillsDir = path.resolve(repoRoot, 'skills');
 
 export const EXTREMELY_IMPORTANT_MARKER = '<EXTREMELY_IMPORTANT>';
@@ -130,7 +130,7 @@ export function formatSkillIndex(skills) {
 export function cookieHarnessToolMapping() {
   return `## Cookie Harness tool mapping
 
-Cookie Harness (\`cookieHarness\` / \`wbHarness\`) has no \`Skill\` tool. When an Artideck instruction says to load or invoke a skill (such as \`adeck:brainstorming\`, \`adeck:artifacts\`, \`adeck:executing-specs\` or \`adeck:verifying\`), read its \`SKILL.md\` path: use \`read_file\` when the path is inside the workspace (\`.agents/skills/<name>/SKILL.md\`), or read it via \`bash\` (\`cat "<path>"\`) when it lives in \`~/.agents/skills/\` outside the workspace root. Reading \`SKILL.md\` is the native skill-loading mechanism here.
+Cookie Harness (\`cookieHarness\`) has no \`Skill\` tool. When an Artideck instruction says to load or invoke a skill (such as \`adeck:brainstorming\`, \`adeck:artifacts\`, \`adeck:executing-specs\` or \`adeck:verifying\`), read its \`SKILL.md\` path: use \`read_file\` when the path is inside the workspace (\`.agents/skills/<name>/SKILL.md\`), or read it via \`bash\` (\`cat "<path>"\`) when it lives in \`~/.agents/skills/\` outside the workspace root. Reading \`SKILL.md\` is the native skill-loading mechanism here.
 
 Map Artideck actions to Cookie Harness's built-in tools:
 - Read, create or edit workspace files: \`read_file\`, \`write_file\`, \`edit_file\`
@@ -242,7 +242,7 @@ export function injectBootstrapMessages(messages, options = {}) {
 }
 
 /**
- * System-prompt helper for `assembleSystemPrompt` (`packages/wb-harness/src/context.ts`)
+ * System-prompt helper for `assembleSystemPrompt` (`packages/cookie-harness/src/context.ts`)
  * when Cookie Code wires Artideck directly into system prompt assembly.
  */
 export function appendBootstrapSystemSection(baseInstructions = '', options = {}) {

@@ -80,7 +80,7 @@
       "field": "version"
     },
     {
-      "path": ".cookie/integration.json",
+      "path": "integrations/cookie-code/integration.json",
       "field": "version"
     }
   ]

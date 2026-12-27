@@ -14,8 +14,8 @@ import {
   discoverSkills,
   getBootstrapContent,
   injectBootstrapMessages,
-} from '../../.cookie/harness.mjs';
-import { windowsScript } from '../../.cookie/src/cookie.mjs';
+} from '../../integrations/cookie-code/harness.mjs';
+import { windowsScript } from '../../integrations/cookie-code/src/cookie.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../..');
@@ -29,7 +29,7 @@ function strippedHostEnv() {
 function runMain(eventName, payload, env = {}) {
   return spawnSync(
     process.execPath,
-    [path.join(repoRoot, '.cookie', 'src', 'main.mjs'), eventName],
+    [path.join(repoRoot, 'integrations', 'cookie-code', 'src', 'main.mjs'), eventName],
     {
       encoding: 'utf8',
       env: { ...strippedHostEnv(), ...env },
@@ -41,7 +41,7 @@ function runMain(eventName, payload, env = {}) {
 test('integration.json matches version-bump registry and Artideck manifest contract', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
   const manifest = JSON.parse(
-    fs.readFileSync(path.join(repoRoot, '.cookie', 'integration.json'), 'utf8'),
+    fs.readFileSync(path.join(repoRoot, 'integrations', 'cookie-code', 'integration.json'), 'utf8'),
   );
   const bump = JSON.parse(fs.readFileSync(path.join(repoRoot, '.version-bump.json'), 'utf8'));
 
@@ -56,9 +56,9 @@ test('integration.json matches version-bump registry and Artideck manifest contr
   assert.equal(manifest.conversation?.envPrefix, 'COOKIE_CODE_');
   assert.ok(
     bump.files.some(
-      (entry) => entry.path === '.cookie/integration.json' && entry.field === 'version',
+      (entry) => entry.path === 'integrations/cookie-code/integration.json' && entry.field === 'version',
     ),
-    '.cookie/integration.json must be registered in .version-bump.json',
+    'integrations/cookie-code/integration.json must be registered in .version-bump.json',
   );
 });
 
@@ -300,7 +300,7 @@ test('windowsScript extracts JS entrypoint from npm .cmd shim and cli.mjs regist
 
   const installRes = spawnSync(
     process.execPath,
-    [path.join(repoRoot, '.cookie', 'src', 'cli.mjs'), 'install', '--hub', 'http://127.0.0.1:1'],
+    [path.join(repoRoot, 'integrations', 'cookie-code', 'src', 'cli.mjs'), 'install', '--hub', 'http://127.0.0.1:1'],
     {
       encoding: 'utf8',
       env: { ...process.env, ADECK_BIN: fakeAdeck },
@@ -310,7 +310,7 @@ test('windowsScript extracts JS entrypoint from npm .cmd shim and cli.mjs regist
 
   const uninstallRes = spawnSync(
     process.execPath,
-    [path.join(repoRoot, '.cookie', 'src', 'cli.mjs'), 'uninstall'],
+    [path.join(repoRoot, 'integrations', 'cookie-code', 'src', 'cli.mjs'), 'uninstall'],
     {
       encoding: 'utf8',
       env: { ...process.env, ADECK_BIN: fakeAdeck },

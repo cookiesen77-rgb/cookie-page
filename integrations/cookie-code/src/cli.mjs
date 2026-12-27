@@ -4,10 +4,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
-const PLUGIN_ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const PLUGIN_ROOT = path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url))));
 const DEFAULT_HUB = 'http://127.0.0.1:27319';
 
-const USAGE = `Usage: node .cookie/src/cli.mjs <install|uninstall> [--hub <url>]
+const USAGE = `Usage: node integrations/cookie-code/src/cli.mjs <install|uninstall> [--hub <url>]
 
 install    register the Cookie Code integration plugin with Artideck
 uninstall  remove the Cookie Code integration plugin from Artideck (artifacts stay)

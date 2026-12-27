@@ -48,7 +48,7 @@ EXCLUDES=(
   "/.claude/"
   "/.claude-plugin/"
   "/.codex/"
-  "/.cookie/"
+  "/integrations/"
   "/.cursor-plugin/"
   "/.devin-plugin/"
   "/.dsh/"
