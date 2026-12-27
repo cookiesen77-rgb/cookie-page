@@ -122,7 +122,7 @@ test('discoverSkills indexes bundled skills and shared ~/.agents/skills fallback
   assert.ok(bootstrap);
   assert.match(bootstrap, /^<EXTREMELY_IMPORTANT>\nadeck:route bootstrap for cookie-harness/);
   assert.doesNotMatch(bootstrap, /^name: route/m, 'YAML frontmatter should be stripped');
-  assert.match(bootstrap, /# Ryugi Workflows/);
+  assert.match(bootstrap, /# Cookie Page Workflows/);
   assert.match(bootstrap, /## Available skills/);
   assert.match(bootstrap, /brainstorming/);
   assert.match(bootstrap, /## Cookie Harness tool mapping/);

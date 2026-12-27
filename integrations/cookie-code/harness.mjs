@@ -167,7 +167,7 @@ export function getBootstrapContent(options = {}) {
   const indexSection = includeSkillIndex ? formatSkillIndex(discoverSkills(options)) : '';
   const sections = [
     `${EXTREMELY_IMPORTANT_MARKER}\n${BOOTSTRAP_MARKER}`,
-    'You have Artideck.',
+    'You have Cookie Page.',
     'The route skill (`adeck:route`) content is included below and is already loaded for this Cookie Harness session. Follow it now. Do not try to load route again.',
     body,
     ...(indexSection ? [indexSection] : []),
