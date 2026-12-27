@@ -1,6 +1,6 @@
-# Artideck for OMP (Oh My Pi)
+# Cookie Page for OMP (Oh My Pi)
 
-Complete guide for using Artideck with OMP (`omp`).
+Complete guide for using Cookie Page with OMP (`omp`).
 
 ## Installation
 

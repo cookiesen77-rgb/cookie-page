@@ -1,10 +1,10 @@
 # Cookie Code 集成指南
 
-本指南说明如何在 Cookie Code（含内置 harness `cookieHarness`，现 `cookieHarness`）中接入 Artideck 的作品面板、反馈回传与工作流技能。仓库内配套文件位于 `integrations/cookie-code/` 与 `skills/route/references/cookie-harness-tools.md`。
+本指南说明如何在 Cookie Code（含内置 harness `cookieHarness`，现 `cookieHarness`）中接入 Cookie Page 的作品面板、反馈回传与工作流技能。仓库内配套文件位于 `integrations/cookie-code/` 与 `skills/route/references/cookie-harness-tools.md`。
 
 ## 1. 安装技能与集成插件
 
-在本机安装 `adeck` CLI 与共享技能目录（`~/.agents/skills`），并向 Artideck 注册 Cookie Code 集成插件：
+在本机安装 `adeck` CLI 与共享技能目录（`~/.agents/skills`），并向 Cookie Page 注册 Cookie Code 集成插件：
 
 ```bash
 npx artideck install --mode full --harness agents --yes   # 仅作品模式用 --mode artifacts
@@ -30,7 +30,7 @@ node /path/to/artideck/integrations/cookie-code/src/cli.mjs install        # 等
 ```
 
 - **工具暴露**：仅提供 `open_artifact`（供模型打开/列出作品）与 `artifact_view`（面板自用），写作品仍走 `adeck` CLI。
-- **CSP `frameDomains`**：Artideck 面板在 `_meta.ui.csp.frameDomains` 中声明 `http://*.localhost:27319`。Cookie Code 的 `packages/shared/src/mcpApp.ts`（`DOMAIN_PATTERN` 与 `mcpAppContentSecurityPolicy`）已原生解析该字段并注入 `frame-src blob: http://*.localhost:27319`（若落在 27320/27321 端口同理）。
+- **CSP `frameDomains`**：Cookie Page 面板在 `_meta.ui.csp.frameDomains` 中声明 `http://*.localhost:27319`。Cookie Code 的 `packages/shared/src/mcpApp.ts`（`DOMAIN_PATTERN` 与 `mcpAppContentSecurityPolicy`）已原生解析该字段并注入 `frame-src blob: http://*.localhost:27319`（若落在 27320/27321 端口同理）。
 - **Cookie Code 侧待核对项**：
   1. `apps/web/src/components/chat/McpAppFrame.tsx` 外层 iframe 使用 `sandbox="allow-scripts allow-forms"`（不含 `allow-same-origin`），嵌套的 `http://*.localhost:27319` 子 frame 会继承 opaque origin，需实测 Loro/WebSocket 与存储是否受限。
   2. `packages/provider-cookieharness/src/server/capabilities.ts` 当前 `tools.supportsMcpTools` 为 `false`；内置 harness 需接入 Cookie Code 的 MCP 工具桥后，模型才能直接调用 `open_artifact`（Claude / Codex / ACP provider 已支持）。
@@ -57,4 +57,4 @@ node /path/to/artideck/integrations/cookie-code/src/cli.mjs install        # 等
 | `COOKIE_CODE_HOME` | `context.cookieHome`（自定义数据目录） | 非默认数据目录运行时传入，插件回调会自动附带 `--base-dir`。 |
 | `COOKIE_CODE_ACP_MCP_NODE` / `COOKIE_CODE_ACP_MCP_ENTRYPOINT`（或 `COOKIE_CODE_BIN`） | `context` 中的 CLI 路径回退 | Electron 桌面端未将 `cookie-code` 放入全局 `PATH` 时，插件用 `ELECTRON_RUN_AS_NODE=1` 直接调用内置 CLI。 |
 
-用户在浏览器或面板中提交选择/评论后，Artideck 调用 `integrations/cookie-code/src/main.mjs feedback`，通过 stdin 执行 `cookie-code thread send <threadId> - --json`（队列模式，不打断运行中回合；若服务重启或不可达则以退出码 `75` 交由 Artideck 自动重试）。
+用户在浏览器或面板中提交选择/评论后，Cookie Page 调用 `integrations/cookie-code/src/main.mjs feedback`，通过 stdin 执行 `cookie-code thread send <threadId> - --json`（队列模式，不打断运行中回合；若服务重启或不可达则以退出码 `75` 交由 Cookie Page 自动重试）。

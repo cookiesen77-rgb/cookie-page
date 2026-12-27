@@ -1,4 +1,4 @@
-# Installing Artideck
+# Installing Cookie Page
 
 Use the unified installer with Node.js 20.12 or newer:
 
@@ -36,7 +36,7 @@ Git is required for plugin downloads outside Claude's marketplace. Use
 `--install-dir` and `--bin-dir` customize the first install; the managed command
 remembers its root. Re-run `install --mode artifacts|full --harness <targets>` to
 change content. Existing Claude marketplace entries are recognized; other existing
-Artideck installations must first be removed with their original installer.
+Cookie Page installations must first be removed with their original installer.
 
 Skills live in one place. The installer copies them to `~/.agents/skills` (the
 **Agent Skills** target, `--harness agents`), which Codex, Cursor, Gemini CLI,
@@ -55,7 +55,7 @@ copies at a plugin checkout, so every harness runs unreleased skills.
 
 To keep `~/.agents` out of your home directory, install with `--no-shared-skills`:
 each plugin then carries its own skills. On an existing install the same flag puts the
-skills back into every installed plugin and removes the copies Artideck placed in
+skills back into every installed plugin and removes the copies Cookie Page placed in
 `~/.agents/skills`; other tools' skills there stay. Later installs and updates remember
 the choice until `--harness` names `agents` again.
 
@@ -76,7 +76,7 @@ exposes the artifacts and interface-craft skills without the workflow bootstrap.
 ## Claude Code
 
 `npx artideck install --harness claude-code` writes the plugin to
-`~/.claude/skills/adeck` and disables an Artideck marketplace entry that would load
+`~/.claude/skills/adeck` and disables an Cookie Page marketplace entry that would load
 ahead of it. To install by hand from the marketplace instead:
 
 ```bash
@@ -84,11 +84,11 @@ ahead of it. To install by hand from the marketplace instead:
 /plugin install adeck@ryugi-dev
 ```
 
-In interactive sessions, Artideck watches its document and Artboard comments
+In interactive sessions, Cookie Page watches its document and Artboard comments
 through Claude Code's plugin monitors. New comments reach the current
 session without another terminal message; Claude reads them and applies
 requested changes under the session's permissions. Open `/tasks` to find
-**Artideck document and Artboard comments** under **Monitors**, or stop it there.
+**Cookie Page document and Artboard comments** under **Monitors**, or stop it there.
 The watch starts the first time a session loads `adeck:artifacts`, so sessions
 that never open an artifact run no watcher. It then lasts for the session and
 also notices artifacts created later. A comment you resolve yourself does not
@@ -158,20 +158,20 @@ now `adeck`, and skills are `adeck:<skill>`.
 ## Names that still say ryugi
 
 These keep the old name on purpose, so installs, sign-ins and registrations made
-before the rename keep working. Use the Artideck names everywhere else.
+before the rename keep working. Use the Cookie Page names everywhere else.
 
 | Name | Why it stays |
 | --- | --- |
 | Marketplace `ryugi-dev` (`adeck@ryugi-dev`) | Claude Code keeps a marketplace under the name it was added with, so renaming it would strand every existing install. |
 | `~/.local/share/ryugi/install` and `~/.cache/ryugi` | Codex, Copilot and the other managed harnesses register plugin paths inside the install directory; moving it would break those registrations. |
 | The `ryugi` command beside `adeck` | Launchers and scripts written before the rename call it. Both run the same CLI; use `adeck`. |
-| `RYUGI_*` environment variables and `X-Ryugi-*` headers | Older clients and hooks read them. |
+| `RYUGI_*` environment variables and `X-Cookie Page-*` headers | Older clients and hooks read them. |
 | `.pi/extensions/ryugi.ts`, `.opencode/plugins/ryugi.js`, `skills/artifacts/app/ryugi.cjs` | Harness registrations point at these paths. |
 
 Project files live in `.artideck/` and user files in `~/.artideck/`; `adeck migrate`
 moves anything still left in `.ryugi`.
 
-## Where Artideck keeps your files
+## Where Cookie Page keeps your files
 
 Artifacts, the browser extension and the hub's files are in `~/.artideck/`. To keep
 them out of your home folder, set the XDG variables:
@@ -198,7 +198,7 @@ export XDG_STATE_HOME="$HOME/.local/state"
   find your folders only while the hub runs.
 - After changing a variable, run `adeck migrate` to move the files. Until then the
   recorded folders stay in use.
-- `adeck migrate` asks you to update Artideck's plugins first when one of them is too
+- `adeck migrate` asks you to update Cookie Page's plugins first when one of them is too
   old to look anywhere but `~/.artideck/`.
 - Each project still gets a `.artideck` link to its artifacts. A project in your home
   folder itself keeps them in `~/.artideck/artifacts/`.
@@ -215,18 +215,18 @@ Or install directly from the repository with `agy`:
 agy plugin install https://github.com/Innei/artideck
 ```
 
-When installed through the unified installer (`--harness agy` or `--harness antigravity`), Artideck stages its native `hooks.json` at the plugin root so `SessionStart` injects the `route` bootstrap automatically (in `full` mode), `PreInvocation` attaches open Artboard/document selections and unread comment reminders, `Stop` flushes changes, and the background watcher delivers browser comments and submitted choices through the local Antigravity Language Server. When installed directly from the git repository URL without the unified installer, Antigravity lists each installed skill's description and the `route` description prompts the model to load it at the start of a conversation.
+When installed through the unified installer (`--harness agy` or `--harness antigravity`), Cookie Page stages its native `hooks.json` at the plugin root so `SessionStart` injects the `route` bootstrap automatically (in `full` mode), `PreInvocation` attaches open Artboard/document selections and unread comment reminders, `Stop` flushes changes, and the background watcher delivers browser comments and submitted choices through the local Antigravity Language Server. When installed directly from the git repository URL without the unified installer, Antigravity lists each installed skill's description and the `route` description prompts the model to load it at the start of a conversation.
 
-The plugin also ships an optional UI sidecar (`adeck/artifacts`) that opens the local Artideck Artifacts workbench directly inside Antigravity's right-hand Auxiliary Pane (`sidecar://adeck/artifacts/`). Enable `adeck/artifacts` in Antigravity Customizations or by adding `"adeck/artifacts": { "enabled": true }` under `sidecars` in `~/.gemini/config/config.json`. When opened from a conversation with an active artifact subscription, the pane lands on that artifact automatically, follows newly opened artifacts in the conversation, and proxies live WebSocket updates from the local Artideck server.
+The plugin also ships an optional UI sidecar (`adeck/artifacts`) that opens the local Cookie Page Artifacts workbench directly inside Antigravity's right-hand Auxiliary Pane (`sidecar://adeck/artifacts/`). Enable `adeck/artifacts` in Antigravity Customizations or by adding `"adeck/artifacts": { "enabled": true }` under `sidecars` in `~/.gemini/config/config.json`. When opened from a conversation with an active artifact subscription, the pane lands on that artifact automatically, follows newly opened artifacts in the conversation, and proxies live WebSocket updates from the local Cookie Page server.
 
 ## Codex, Cursor
 
 The repository carries the manifests (`.codex-plugin/`,
-`.agents/plugins/marketplace.json`, `.cursor-plugin/`), but Artideck is not in
+`.agents/plugins/marketplace.json`, `.cursor-plugin/`), but Cookie Page is not in
 either official marketplace. Add this repository as a local plugin source
 following your harness's plugin docs.
 
-In Codex CLI, review and trust Artideck's new hook definitions in `/hooks`
+In Codex CLI, review and trust Cookie Page's new hook definitions in `/hooks`
 after installing or updating. The Codex hooks are separate from the Claude
 Code bootstrap. They start a background comment watcher and stop it when
 the session ends; repeated startup or compaction hooks share one watcher.
@@ -320,7 +320,7 @@ Full guide: [README.kimi.md](README.kimi.md).
 
 ## OpenCode
 
-OpenCode uses its own plugin install; install Artideck separately even if you
+OpenCode uses its own plugin install; install Cookie Page separately even if you
 already use it in another harness.
 
 ```text
@@ -341,7 +341,7 @@ For local development, run Pi with a checkout loaded as a temporary package:
 pi -e /path/to/artideck
 ```
 
-The Pi package loads the Artideck skills and a small extension that injects the
+The Pi package loads the Cookie Page skills and a small extension that injects the
 `route` bootstrap at session startup and again after compaction. Pi has
 native skills, so no compatibility `Skill` tool is required. Subagent and
 task-list tools remain optional Pi companion packages.
@@ -416,7 +416,7 @@ immediately, hooks require approval on first install. Version is tracked in
 dsh plugin --profile <profile> add link:/path/to/artideck/.dsh
 ```
 
-Add `"dsh-plugin-adeck"` to `dsh.profile.bundles` in `~/.dsh/profiles/<profile>/package.json`, then restart or reload DeepSeek Harness. The bundled Cordis plugin (`.dsh/`) registers all Artideck skills with DSH's native `skill` service (`adeck-<name>` kebab-case), injects `route` + `references/dsh-tools.md` as a deduplicated, compaction-aware user message on `agent/pre-step`, and delivers browser comments and choice submissions back to active sessions via `agent.followup` / `agent.inject`. Full guide: [README.dsh.md](README.dsh.md).
+Add `"dsh-plugin-adeck"` to `dsh.profile.bundles` in `~/.dsh/profiles/<profile>/package.json`, then restart or reload DeepSeek Harness. The bundled Cordis plugin (`.dsh/`) registers all Cookie Page skills with DSH's native `skill` service (`adeck-<name>` kebab-case), injects `route` + `references/dsh-tools.md` as a deduplicated, compaction-aware user message on `agent/pre-step`, and delivers browser comments and choice submissions back to active sessions via `agent.followup` / `agent.inject`. Full guide: [README.dsh.md](README.dsh.md).
 
 ## OMP (Oh My Pi)
 
@@ -456,7 +456,7 @@ npx artideck install --mode full --harness agents
 node /path/to/artideck/integrations/cookie-code/src/cli.mjs install
 ```
 
-Add `http://127.0.0.1:27319/mcp` as a Streamable HTTP MCP server in Cookie Code for the inline panel. `integrations/cookie-code/` provides both the Artideck integration plugin (`adeck integration add ./integrations/cookie-code`, routing browser feedback back via `cookie-code thread send`) and the Shape B bootstrap/skill-index helper (`integrations/cookie-code/harness.mjs` + `references/cookie-harness-tools.md`) for Cookie Code's built-in harness (`cookieHarness`). Full guide: [cookie-code.md](cookie-code.md).
+Add `http://127.0.0.1:27319/mcp` as a Streamable HTTP MCP server in Cookie Code for the inline panel. `integrations/cookie-code/` provides both the Cookie Page integration plugin (`adeck integration add ./integrations/cookie-code`, routing browser feedback back via `cookie-code thread send`) and the Shape B bootstrap/skill-index helper (`integrations/cookie-code/harness.mjs` + `references/cookie-harness-tools.md`) for Cookie Code's built-in harness (`cookieHarness`). Full guide: [cookie-code.md](cookie-code.md).
 
 ## Writing a new integration
 

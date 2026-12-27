@@ -1,6 +1,6 @@
-# Integrations: Artideck inside another agent app
+# Integrations: Cookie Page inside another agent app
 
-An app that runs coding agents can show Artideck's artifacts beside its own conversations and send
+An app that runs coding agents can show Cookie Page's artifacts beside its own conversations and send
 your feedback back into them. There are two parts, and each works without the other:
 
 | Part | What it gives | What you do |
@@ -11,7 +11,7 @@ your feedback back into them. There are two parts, and each works without the ot
 Both need Artideck 2.3.6 or later. [Artideck for LobeHub](https://github.com/ryugi-dev/artideck-lobehub)
 is a complete plugin to read or copy.
 
-To make Artideck's skills load in a new coding agent instead, see
+To make Cookie Page's skills load in a new coding agent instead, see
 [porting-to-a-new-harness.md](porting-to-a-new-harness.md).
 
 ## The panel
@@ -57,7 +57,7 @@ which the panel declares in `frameDomains`.
 
 A plugin is a folder with an `integration.json` and a command. The manifest names the environment
 variables your app sets for the agents it runs. When `adeck start` or `adeck check` runs with them,
-Artideck records which conversation the artifact belongs to, and from then on runs your command when
+Cookie Page records which conversation the artifact belongs to, and from then on runs your command when
 something happens to it.
 
 ### The manifest
@@ -107,7 +107,7 @@ The event's name is the last argument. The data is one JSON object on stdin. Eve
 - **`feedback`**: send `prompt` to the conversation as a message. It tells the agent which artifact to
   read and how. `comments` is a list of `{id, at, text, name, quote}` for showing the feedback in your
   own way; `name` and `quote` can be missing. An answer that is picked but not submitted sends nothing.
-- **`waiting`**: print a JSON value, such as the id of a card you made. Artideck keeps it and hands it
+- **`waiting`**: print a JSON value, such as the id of a card you made. Cookie Page keeps it and hands it
   back as `state` in `settled`. Print nothing when you showed nothing; then `settled` does not come.
 - **`checked`** runs inside the agent's own turn, with that turn's environment and credentials. It has
   10 seconds, and its output and exit code are ignored.
@@ -123,7 +123,7 @@ conversation's variables. Take what you need from `context`.
 
 A command has 90 seconds. Feedback that failed is sent again with the next comment or submit.
 
-When your app runs Claude Code, Codex, Antigravity, Pi or OMP, Artideck waits for that agent's turn to
+When your app runs Claude Code, Codex, Antigravity, Pi or OMP, Cookie Page waits for that agent's turn to
 end before it sends `feedback`, because the agent hears comments itself while it works. It cannot see
 the turns of an agent of your own: queue the message in your app, or exit with `75`.
 
@@ -196,5 +196,5 @@ Then set your app's variables by hand, check an artifact and comment on it in th
 ACME_CHAT_ID=c1 ACME_TURN_ID=t1 adeck check --artifact document/plan
 ```
 
-The agent in the conversation needs `adeck` and Artideck's skills. `npx artideck install` puts the
+The agent in the conversation needs `adeck` and Cookie Page's skills. `npx artideck install` puts the
 skills in `~/.agents/skills`.

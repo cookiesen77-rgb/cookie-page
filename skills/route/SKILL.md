@@ -7,7 +7,7 @@ description: Use when starting any conversation, and again whenever your human p
 If you were dispatched as a subagent to execute a specific task, ignore this skill.
 </SUBAGENT-STOP>
 
-# Ryugi Workflows
+# Cookie Page Workflows
 
 Before you read project files or write code for a task, load the skill for its stage with the `Skill` tool and follow it:
 

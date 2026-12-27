@@ -1,10 +1,10 @@
-# Artideck for Kimi Code
+# Cookie Page for Kimi Code
 
-Complete guide for using Artideck with [Kimi Code](https://github.com/MoonshotAI/kimi-code).
+Complete guide for using Cookie Page with [Kimi Code](https://github.com/MoonshotAI/kimi-code).
 
 ## Installation
 
-Artideck is available in Kimi Code's plugin marketplace.
+Cookie Page is available in Kimi Code's plugin marketplace.
 
 Open the plugin manager:
 
@@ -38,7 +38,7 @@ The manifest does three things:
 2. Loads `route` at session start through `sessionStart.skill`.
 3. Provides Kimi-specific tool mapping through `skillInstructions`.
 
-Kimi Code reads Artideck skills from this repository. There are no copied skills, symlinks, hooks, or extra runtime dependencies.
+Kimi Code reads Cookie Page skills from this repository. There are no copied skills, symlinks, hooks, or extra runtime dependencies.
 
 ## Tool Mapping
 
@@ -75,7 +75,7 @@ Select `ryugi` and update it from there. Start a fresh session with `/new` after
 
 ### Direct GitHub install used an old release
 
-Kimi Code installs the latest GitHub release for a bare repository URL when one exists. To test unreleased changes before the next Artideck release, install the branch explicitly:
+Kimi Code installs the latest GitHub release for a bare repository URL when one exists. To test unreleased changes before the next Cookie Page release, install the branch explicitly:
 
 ```text
 /plugins install https://github.com/Innei/artideck/tree/dev

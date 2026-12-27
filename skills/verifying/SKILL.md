@@ -43,7 +43,7 @@ After the fix there is no honest "before".
 
 When your human partner shows you problems on a web page their machine
 serves (a dev server on localhost) through screenshots or a vague place
-("the button top right", "this card"), the Artideck browser extension
+("the button top right", "this card"), the Cookie Page browser extension
 lets them click the element on the real page and write one line. The
 comment reaches you as a preview thread with its selector, the React
 source location, a crop and the page's recent errors, and your reply

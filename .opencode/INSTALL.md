@@ -1,4 +1,4 @@
-# Installing Artideck for OpenCode
+# Installing Cookie Page for OpenCode
 
 ## Prerequisites
 
@@ -39,7 +39,7 @@ registers all skills.
 Verify by asking: "Tell me about your ryugi"
 
 OpenCode uses its own plugin install. If you also use Claude Code, Codex, or
-another harness, install Artideck separately for each one.
+another harness, install Cookie Page separately for each one.
 
 ## Migrating from the old symlink-based install
 
@@ -69,9 +69,9 @@ use skill tool to load brainstorming
 
 ## Updating
 
-OpenCode installs Artideck through a git-backed package spec. Some OpenCode
+OpenCode installs Cookie Page through a git-backed package spec. Some OpenCode
 and Bun versions pin that resolved git dependency in a lockfile or cache, so a
-restart may not pick up the newest Artideck commit. If updates do not appear,
+restart may not pick up the newest Cookie Page commit. If updates do not appear,
 clear OpenCode's package cache or reinstall the plugin.
 
 To pin a specific version, add a tag or commit to the spec (same form for the

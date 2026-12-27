@@ -1,7 +1,7 @@
 {
-  "name": "adeck",
+  "name": "cookie-page",
   "version": "2.3.15",
-  "description": "Artideck — Interactive Artifacts for Coding Agents: artboards, design docs, whiteboards, HTML benches and verify reports",
+  "description": "Cookie Page (fork of Artideck) — Interactive Artifacts for Coding Agents: artboards, design docs, whiteboards, HTML benches and verify reports",
   "keywords": [
     "pi-package",
     "omp-plugin",

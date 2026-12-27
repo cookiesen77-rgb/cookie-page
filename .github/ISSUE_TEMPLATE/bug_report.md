@@ -32,26 +32,26 @@ add a comment or reaction to the existing one instead.
 
 | Field                               | Value |
 | ----------------------------------- | ----- |
-| Ryugi version                       |       |
+| Cookie Page version                       |       |
 | Harness (Claude Code, Cursor, etc.) |       |
 | Harness version                     |       |
 | Your model + version                |       |
 | All plugins installed               |       |
 | OS + shell                          |       |
 
-## Is this a Ryugi issue or a platform issue?
+## Is this a Cookie Page issue or a platform issue?
 
-<!-- Ryugi is a plugin. Some reported "bugs" are actually issues
+<!-- Cookie Page is a plugin. Some reported "bugs" are actually issues
      in the underlying platform or model. If you're not sure, try
-     reproducing without Ryugi installed.
+     reproducing without Cookie Page installed.
 
-     If the problem persists without Ryugi, file the issue with
+     If the problem persists without Cookie Page, file the issue with
      your platform instead. -->
 
-- [ ] I confirmed this issue does not occur without Ryugi installed
+- [ ] I confirmed this issue does not occur without Cookie Page installed
 
-How I verified that this issue does not reproduce without Ryugi:
-<!-- What you ran without Ryugi and what happened. "Not tried" is an
+How I verified that this issue does not reproduce without Cookie Page:
+<!-- What you ran without Cookie Page and what happened. "Not tried" is an
      honest answer; a ticked box with nothing here is not. -->
 
 ## What happened?

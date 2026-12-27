@@ -5,4 +5,4 @@
 - **Todos:** `todo`.
 - **Dispatch a subagent:** `task`, plus `wait` for one running in the background.
 
-The Artideck extension delivers browser comments, choice submissions and document answers into the active session; you do not poll for them.
+The Cookie Page extension delivers browser comments, choice submissions and document answers into the active session; you do not poll for them.

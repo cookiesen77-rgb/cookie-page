@@ -1,6 +1,6 @@
-# Artideck for ZCode
+# Cookie Page for ZCode
 
-Complete guide for using Artideck (`adeck`) with ZCode (`zcode`).
+Complete guide for using Cookie Page (`adeck`) with ZCode (`zcode`).
 
 ## Installation
 

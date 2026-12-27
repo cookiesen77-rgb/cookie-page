@@ -1,21 +1,21 @@
 <p align="center">
-  <img src="assets/logo/artideck-wordmark-light.svg#gh-light-mode-only" width="240" alt="Artideck">
-  <img src="assets/logo/artideck-wordmark-dark.svg#gh-dark-mode-only" width="240" alt="Artideck">
+  <img src="assets/logo/artideck-wordmark-light.svg#gh-light-mode-only" width="240" alt="Cookie Page">
+  <img src="assets/logo/artideck-wordmark-dark.svg#gh-dark-mode-only" width="240" alt="Cookie Page">
 </p>
 
-<h1 align="center">Artideck — 给编程 Agent 的可视化 Artifact，你来挑，它来做。</h1>
+<h1 align="center">Cookie Page — 给编程 Agent 的可视化 Artifact，你来挑，它来做。</h1>
 
-<p align="center"><i>原名 Ryugi（流儀）</i></p>
+<p align="center"><i>原名 Cookie Page（流儀）</i></p>
 
 <p align="center"><a href="README.md">English</a> · <b>简体中文</b></p>
 
 <p align="center">
-  <img src="docs/images/hero.webp" alt="终端里让 Claude Code 画几个通知设置页方案；三个布局实时渲染到 Artideck 画板上，用户选中推荐方案并提交，终端收到 q1 → b，随后做好的页面摆在定稿设计旁边，用户点击通过">
+  <img src="docs/images/hero.webp" alt="终端里让 Claude Code 画几个通知设置页方案；三个布局实时渲染到 Cookie Page 画板上，用户选中推荐方案并提交，终端收到 q1 → b，随后做好的页面摆在定稿设计旁边，用户点击通过">
 </p>
 
 让编程 Agent 做一个设置页，通常你会收到三段文字，分别描述三种布局方案。你得一边读一边脑补它们长什么样，再打字回复「选第二个，但要带标签页」。
 
-用了 Artideck，Agent 会直接把三种布局画出来，并排摆在你的浏览器里。点选你看中的方案，在不对劲的地方钉一条批注，Agent 就会照着实现。做完之后，成品页面会摆在你选定的设计旁边，满意就点通过，不行就打回重改。
+用了 Cookie Page，Agent 会直接把三种布局画出来，并排摆在你的浏览器里。点选你看中的方案，在不对劲的地方钉一条批注，Agent 就会照着实现。做完之后，成品页面会摆在你选定的设计旁边，满意就点通过，不行就打回重改。
 
 Agent 画出来的一切都是你项目里的普通文件。所有内容由一个本地服务打开，不需要账号，只有你主动发布时才会变成一条分享链接。
 
@@ -100,7 +100,7 @@ Agent 会按你的浅色或深色风格写好整套幻灯片。可以全屏直�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.webp">
-  <img src="docs/images/report-light.webp" alt="一份 Ryugi 增长报告：顶部是 npm 下载量、发版数和提交数的指标卡片，下方是 Star 趋势区，滑块将统计窗口设在 36 天并绘制总 Star 折线图">
+  <img src="docs/images/report-light.webp" alt="一份 Cookie Page 增长报告：顶部是 npm 下载量、发版数和提交数的指标卡片，下方是 Star 趋势区，滑块将统计窗口设在 36 天并绘制总 Star 折线图">
 </picture>
 
 每个数据源都是报告目录里的一段脚本，运行后输出 JSON。页面据此渲染出指标卡、表格和图表，还带滑块和开关方便切分数据。点刷新就会在你的机器上重跑脚本。评论可以直接钉在某一行或图表上的某一个数据点上。
@@ -139,7 +139,7 @@ Agent 负责维护数据行，由你来做决定。列类型（文本、数字�
 
 你的选择、批注、修改和验收结论都会和作品保存在一起，所以 Agent 读到的是你确切选了什么、指在哪里。它什么时候能看到，取决于你用的 Agent 工具：
 
-- **Claude Code、Codex 和 Antigravity** 会自动收到。在 Codex 里，去 `/hooks` 信任 Artideck 的 hooks 就会生效。Agent 会按评论修改并在评论下回复，页面就在你眼前实时更新。
+- **Claude Code、Codex 和 Antigravity** 会自动收到。在 Codex 里，去 `/hooks` 信任 Cookie Page 的 hooks 就会生效。Agent 会按评论修改并在评论下回复，页面就在你眼前实时更新。
 - **Cursor、Gemini CLI、OpenCode、Copilot CLI 等其他工具** 需要你开口让它读，比如发一句「读一下我在设置画板上的评论」。
 
 ## 作品库
@@ -238,7 +238,7 @@ Claude Code 自带云端托管的 Artifacts，而 Artideck 把作品以本地文
 
 VS Code 的 Copilot 从 `~/.copilot/mcp-config.json` 读取这份配置，条目里还要加上 `"tools": ["*"]`。如果应用用表单添加，只需填 URL，传输方式选 Streamable HTTP。如果 `adeck` 打印的是别的端口，就换成那个端口。
 
-它只给模型提供一个工具 `open_artifact`，用来在面板里显示作品。所以应用必须支持 [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview)，并且和 Artideck 跑在同一台电脑上；浏览器里的 claude.ai 连不到它。Agent 写作品仍然用 `adeck`，Claude Code 这类终端 Agent 不需要加这个服务。目前我们只在 LobeHub 桌面端试过这个面板。
+它只给模型提供一个工具 `open_artifact`，用来在面板里显示作品。所以应用必须支持 [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview)，并且和 Cookie Page 跑在同一台电脑上；浏览器里的 claude.ai 连不到它。Agent 写作品仍然用 `adeck`，Claude Code 这类终端 Agent 不需要加这个服务。目前我们只在 LobeHub 桌面端试过这个面板。
 
 ### 编写插件
 
@@ -259,7 +259,7 @@ VS Code 的 Copilot 从 `~/.copilot/mcp-config.json` 读取这份配置，条目
 }
 ```
 
-`id` 和 `turn` 填环境变量的名字，由你的应用在启动 Agent 时设置，Artideck 靠它们知道作品出自哪个对话。之后这个作品一有动静，Artideck 就会运行这条命令：最后一个参数是事件名，数据以 JSON 从标准输入传入。
+`id` 和 `turn` 填环境变量的名字，由你的应用在启动 Agent 时设置，Cookie Page 靠它们知道作品出自哪个对话。之后这个作品一有动静，Cookie Page 就会运行这条命令：最后一个参数是事件名，数据以 JSON 从标准输入传入。
 
 | 事件       | 什么时候触发                       | 插件该做什么                                         |
 | ---------- | ---------------------------------- | ---------------------------------------------------- |
@@ -268,7 +268,7 @@ VS Code 的 Copilot 从 `~/.copilot/mcp-config.json` 读取这份配置，条目
 | `settled`  | 没有内容在等你了                   | 撤掉 `waiting` 时显示的提醒                          |
 | `checked`  | Agent 在自己这一轮里检查了某个作品 | 显示作品链接                                         |
 
-处理完以 `0` 退出；对话正忙、需要 Artideck 稍后重试时，以 `75` 退出。
+处理完以 `0` 退出；对话正忙、需要 Cookie Page 稍后重试时，以 `75` 退出。
 
 ```bash
 adeck integration add ./acme     # 会复制整个文件夹，每次改完都要重新运行
@@ -297,7 +297,7 @@ adeck integration remove acme
    ```
 
 5. **检查安装结果**：运行 `adeck doctor`。如果 `adeck` 还没进入 PATH，把安装程序打印的 PATH 配置说明转告对方。
-6. **告知收尾步骤**：重启一个新的 Agent 会话。在 Codex 中，需要在 `/hooks` 里信任 Artideck 的 hooks。在 Claude Code 中，可以询问对方是否要在 `~/.claude/settings.json` 里加上 `"disableArtifact": true`（[原因](#claude-code-设置)）；仅在对方同意后再修改，并保留原有配置。
+6. **告知收尾步骤**：重启一个新的 Agent 会话。在 Codex 中，需要在 `/hooks` 里信任 Cookie Page 的 hooks。在 Claude Code 中，可以询问对方是否要在 `~/.claude/settings.json` 里加上 `"disableArtifact": true`（[原因](#claude-code-设置)）；仅在对方同意后再修改，并保留原有配置。
 
 Devin、Droid、Kimi Code、Qwen Code、Hermes Agent、Muse 和 DeepSeek Harness 不在安装器目标列表中。它们在[其他工具](#其他工具)里的插件命令装的都是完整流程，没有「仅作品」选项；运行前请先说明并让对方确认。
 

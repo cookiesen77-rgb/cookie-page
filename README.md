@@ -1,22 +1,22 @@
 <p align="center">
-  <img src="assets/logo/artideck-wordmark-light.svg#gh-light-mode-only" width="240" alt="Artideck">
-  <img src="assets/logo/artideck-wordmark-dark.svg#gh-dark-mode-only" width="240" alt="Artideck">
+  <img src="assets/logo/artideck-wordmark-light.svg#gh-light-mode-only" width="240" alt="Cookie Page">
+  <img src="assets/logo/artideck-wordmark-dark.svg#gh-dark-mode-only" width="240" alt="Cookie Page">
 </p>
 
-<h1 align="center">Artideck — Artifacts for Coding Agents. You Pick, They Build.</h1>
+<h1 align="center">Cookie Page — Artifacts for Coding Agents. You Pick, They Build.</h1>
 
-<p align="center"><i>Formerly Ryugi (流儀)</i></p>
+<p align="center"><i>Formerly Cookie Page (流儀)</i></p>
 
 <p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
 
 <p align="center">
-  <img src="docs/images/hero.webp" alt="A terminal asks Claude Code to mock up notification settings; three layouts stream onto the Artideck artboard, the user picks the recommended one and submits, the terminal receives q1 → b, and the built page appears next to the approved design, where the user presses Pass">
+  <img src="docs/images/hero.webp" alt="A terminal asks Claude Code to mock up notification settings; three layouts stream onto the Cookie Page artboard, the user picks the recommended one and submits, the terminal receives q1 → b, and the built page appears next to the approved design, where the user presses Pass">
 </p>
 
 Ask a coding agent for a settings page and you get three paragraphs describing three layouts. You
 read them, guess what they would look like, and type back "the second one, but with tabs".
 
-With Artideck the agent draws the three layouts instead. They open side by side in your browser.
+With Cookie Page the agent draws the three layouts instead. They open side by side in your browser.
 You click the one you want, pin a note on the part that's wrong, and the agent builds from that.
 When it's done, the built page sits next to the layout you picked and you pass it or send it back.
 
@@ -104,7 +104,7 @@ The agent writes the deck in your light or dark look. Present it full screen, or
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.webp">
-  <img src="docs/images/report-light.webp" alt="A report on Ryugi's growth: stat cards for npm downloads, releases and commits, then a star trend section with a Window slider set to 36 days over a Total stars line chart">
+  <img src="docs/images/report-light.webp" alt="A report on Cookie Page's growth: stat cards for npm downloads, releases and commits, then a star trend section with a Window slider set to 36 days over a Total stars line chart">
 </picture>
 
 Each data source is a script in the report's folder that prints JSON. The page draws stats, tables and charts from it, with sliders and toggles to slice the data. Refresh reruns the scripts on your machine. A comment can point at one row or one point on a chart.
@@ -148,7 +148,7 @@ Picks, comments, edits and verdicts are saved with the artifact, so the agent re
 you chose and where you pointed. How soon it reads them depends on the harness:
 
 - **Claude Code, Codex and Antigravity** pick them up on their own. In Codex this starts once you
-  trust Artideck's hooks in `/hooks`. The agent applies the comment, replies under it, and the
+  trust Cookie Page's hooks in `/hooks`. The agent applies the comment, replies under it, and the
   page updates while you watch.
 - **Cursor, Gemini CLI, OpenCode, Copilot CLI and the rest** read them when you ask, for example
   "read my comments on the settings board".
@@ -223,7 +223,7 @@ network access.
 
 ### Claude Code settings
 
-Claude Code has hosted Artifacts of its own. Artideck keeps yours as files in the repo instead
+Claude Code has hosted Artifacts of its own. Cookie Page keeps yours as files in the repo instead
 ([Artideck vs Claude Artifacts](https://artideck.dev/vs/claude-artifacts),
 [Artideck for Claude Code](https://artideck.dev/for/claude-code)). To turn the hosted ones off, add
 this key at the top level of `~/.claude/settings.json` and leave your other settings as they are:
@@ -259,7 +259,7 @@ Updates and caveats for each one: [docs/install.md](docs/install.md).
 
 An app that runs coding agents can open artifacts next to its own conversations and pass your
 feedback back to them. [Artideck for LobeHub](https://github.com/ryugi-dev/artideck-lobehub) does
-both. For another app, add the panel, write a plugin, or both. You need Artideck 2.3.6 or later.
+both. For another app, add the panel, write a plugin, or both. You need Cookie Page 2.3.6 or later.
 
 ### Add the panel over MCP
 
@@ -305,8 +305,8 @@ A plugin is a folder with an `integration.json` and a command:
 }
 ```
 
-`id` and `turn` name environment variables your app sets for its agents. They tell Artideck which
-conversation made an artifact. When something happens to that artifact, Artideck runs the command with
+`id` and `turn` name environment variables your app sets for its agents. They tell Cookie Page which
+conversation made an artifact. When something happens to that artifact, Cookie Page runs the command with
 the event's name as the last argument and the data as JSON on stdin:
 
 | Event      | When                                                  | What to do                                            |
@@ -316,7 +316,7 @@ the event's name as the last argument and the data as JSON on stdin:
 | `settled`  | Nothing waits any more                                | Take away what `waiting` showed                       |
 | `checked`  | The agent checked an artifact during its turn         | Show a link to it                                     |
 
-Exit with `0` when done, or `75` when the conversation is busy and Artideck should try again.
+Exit with `0` when done, or `75` when the conversation is busy and Cookie Page should try again.
 
 ```bash
 adeck integration add ./acme     # again after every change: it copies the folder
@@ -357,7 +357,7 @@ This section is for the agent doing the install.
 
 5. **Check it** with `adeck doctor`. If `adeck` isn't on PATH yet, pass on the PATH instructions
    the installer printed.
-6. **Tell them what is left**: start a new session of the harness. In Codex, trust Artideck's hooks
+6. **Tell them what is left**: start a new session of the harness. In Codex, trust Cookie Page's hooks
    in `/hooks`. In Claude Code, offer to add `"disableArtifact": true` to
    `~/.claude/settings.json` ([why](#claude-code-settings)); change that file only if they agree,
    and keep their other settings.
