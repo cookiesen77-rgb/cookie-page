@@ -269,12 +269,148 @@ test('integration feedback pipes prompt to cookie-code thread send and supports 
   );
   assert.equal(invalid.status, 1);
 
-  // 4. waiting, settled, checked, and unknown future events exit 0 cleanly
-  for (const name of ['waiting', 'settled', 'checked', 'future_event']) {
-    const out = runMain(name, { context: {}, conversation: 'thread_123' }, cleanEnv);
-    assert.equal(out.status, 0, `event ${name} failed: ${out.stderr}`);
-    assert.equal(out.stdout.trim(), '');
-  }
+  // 4. unknown future events exit 0 cleanly
+  const future = runMain('future_event', { context: {}, conversation: 'thread_123' }, cleanEnv);
+  assert.equal(future.status, 0, `event future_event failed: ${future.stderr}`);
+  assert.equal(future.stdout.trim(), '');
+});
+
+test('waiting puts a needs_you card on the board, settled closes it, and checked links the thread', (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cookie-code-events-'));
+  t.after(() => fs.rmSync(tmp, { force: true, recursive: true }));
+
+  const recordPath = path.join(tmp, 'calls.jsonl');
+  const fakeCli = path.join(tmp, 'fake-cookie-code.mjs');
+  fs.writeFileSync(
+    fakeCli,
+    [
+      "import fs from 'node:fs';",
+      'const argv = process.argv.slice(2);',
+      "fs.appendFileSync(process.env.RECORD_PATH, JSON.stringify({ argv }) + '\\n');",
+      'const sub = ["item", "link"].includes(argv[1]) ? argv.slice(0, 3).join(" ") : argv.slice(0, 2).join(" ");',
+      'const mode = process.env.FAKE_ITEM_MODE || "ok";',
+      'if (sub === "item create") {',
+      '  console.log(JSON.stringify({ item: { id: "item:1", status: "needs_you" } }));',
+      '} else if (sub === "item list") {',
+      '  console.log(JSON.stringify({ items: mode === "list_empty" ? [] : [{ id: "item:1", status: "needs_you" }] }));',
+      '} else if (sub === "item transition") {',
+      '  if (mode === "invalid_transition") { console.error("already done (422)"); process.exit(1); }',
+      '  console.log(JSON.stringify({ item: { id: "item:1", status: "done" } }));',
+      '} else if (sub === "item link add") {',
+      '  console.log(JSON.stringify({ linkId: "thread:thread-123", link: { ref: "thread-123" } }));',
+      '} else {',
+      '  console.error("unexpected " + sub); process.exit(1);',
+      '}',
+    ].join('\n'),
+    'utf8',
+  );
+
+  const env = { ...strippedHostEnv(), RECORD_PATH: recordPath };
+  const context = { bin: fakeCli, cookieHome: '/tmp/cookie-home' };
+  const conversation = 'thread-123';
+  const artifactUrl = 'http://localhost:27319/artifact/x';
+  const calls = () =>
+    fs.existsSync(recordPath)
+      ? fs
+          .readFileSync(recordPath, 'utf8')
+          .trim()
+          .split('\n')
+          .map((line) => JSON.parse(line).argv)
+      : [];
+
+  // waiting: creates a needs_you card and prints its id as state for settled
+  const waiting = runMain(
+    'waiting',
+    { artifact: 'artboard/layout', context, conversation, title: 'Layout', count: 2 },
+    env,
+  );
+  assert.equal(waiting.status, 0, waiting.stderr);
+  assert.deepEqual(JSON.parse(waiting.stdout), { itemId: 'item:1' });
+  assert.deepEqual(calls().at(-1), [
+    'item',
+    'create',
+    '--base-dir',
+    '/tmp/cookie-home',
+    '--title',
+    'Layout',
+    '--thread',
+    'thread-123',
+    '--status',
+    'needs_you',
+    '--ask',
+    'Waiting for your input on Layout',
+    '--json',
+  ]);
+
+  // settled: moves the card to done
+  const settled = runMain('settled', { context, conversation, state: { itemId: 'item:1' } }, env);
+  assert.equal(settled.status, 0, settled.stderr);
+  assert.equal(settled.stdout, '');
+  assert.deepEqual(calls().at(-1), [
+    'item',
+    'transition',
+    '--base-dir',
+    '/tmp/cookie-home',
+    'item:1',
+    'done',
+    '--json',
+  ]);
+
+  // settled again on a card already done is not an error
+  const repeated = runMain(
+    'settled',
+    { context, conversation, state: { itemId: 'item:1' } },
+    { ...env, FAKE_ITEM_MODE: 'invalid_transition' },
+  );
+  assert.equal(repeated.status, 0, repeated.stderr);
+
+  // settled without state (waiting printed nothing) does nothing
+  const countBefore = calls().length;
+  const noState = runMain('settled', { context, conversation }, env);
+  assert.equal(noState.status, 0, noState.stderr);
+  assert.equal(calls().length, countBefore);
+
+  // checked: links the thread to the thread's card
+  const checked = runMain(
+    'checked',
+    { context, conversation, url: artifactUrl, title: 'Layout', type: 'document', paths: [] },
+    env,
+  );
+  assert.equal(checked.status, 0, checked.stderr);
+  assert.deepEqual(calls().at(-1), [
+    'item',
+    'link',
+    'add',
+    '--base-dir',
+    '/tmp/cookie-home',
+    'item:1',
+    '--kind',
+    'thread',
+    '--ref',
+    'thread-123',
+    '--note',
+    artifactUrl,
+    '--json',
+  ]);
+
+  // checked with no cards on the thread only lists
+  const listOnlyBefore = calls().length;
+  const noCard = runMain(
+    'checked',
+    { context, conversation, url: artifactUrl, title: 'Layout' },
+    { ...env, FAKE_ITEM_MODE: 'list_empty' },
+  );
+  assert.equal(noCard.status, 0, noCard.stderr);
+  assert.equal(calls().length, listOnlyBefore + 1);
+  assert.deepEqual(calls().at(-1), [
+    'item',
+    'list',
+    '--base-dir',
+    '/tmp/cookie-home',
+    '--thread',
+    'thread-123',
+    '--json',
+  ]);
 });
 
 test('windowsScript extracts JS entrypoint from npm .cmd shim and cli.mjs registers plugin', (t) => {

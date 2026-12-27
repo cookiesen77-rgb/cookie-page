@@ -2,7 +2,7 @@
   "manifest": 1,
   "name": "cookie-code",
   "label": "Cookie Code",
-  "version": "2.3.15",
+  "version": "2.3.16",
   "command": ["node", "src/main.mjs"],
   "panel": true,
   "conversation": {

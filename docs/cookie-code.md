@@ -58,3 +58,15 @@ node /path/to/artideck/integrations/cookie-code/src/cli.mjs install        # 等
 | `COOKIE_CODE_ACP_MCP_NODE` / `COOKIE_CODE_ACP_MCP_ENTRYPOINT`（或 `COOKIE_CODE_BIN`） | `context` 中的 CLI 路径回退 | Electron 桌面端未将 `cookie-code` 放入全局 `PATH` 时，插件用 `ELECTRON_RUN_AS_NODE=1` 直接调用内置 CLI。 |
 
 用户在浏览器或面板中提交选择/评论后，Cookie Page 调用 `integrations/cookie-code/src/main.mjs feedback`，通过 stdin 执行 `cookie-code thread send <threadId> - --json`（队列模式，不打断运行中回合；若服务重启或不可达则以退出码 `75` 交由 Cookie Page 自动重试）。
+
+## 5. 看板卡片：waiting / settled / checked
+
+插件把 Cookie Code 的线程与 Cookie Page 看板（`cookie-code item` 子命令，写本机 server 的 `/api/cookie/items*`）连起来：
+
+| 事件 | 插件动作 | 说明 |
+| --- | --- | --- |
+| `waiting` | `cookie-code item create --status needs_you --thread <会话> --ask "Waiting for your input on <标题>" --json`，把返回的 `item.id` 以 `{"itemId": "<id>"}` 打印为 state | 线程停下等人回答时在看板上放一张 `needs_you` 卡；标题取 `title`，没有就取 `artifact` |
+| `settled` | `cookie-code item transition <itemId> done --json` | 用 `waiting` 打印的 state 关掉那张卡；卡已 `done`/`canceled`（404/422）视为幂等成功，无 state 时什么都不做 |
+| `checked` | `cookie-code item list --thread <会话> --json` 取最近一张卡，再 `item link add <itemId> --kind thread --ref <会话> --note <url>` | 线程的卡指回产生它的线程，看板上能看到来源；线程没有卡时只查询不写入 |
+
+这些命令依赖 0.1.21 起内置的 `cookie-code item` 子命令；`--base-dir` 仍由 `COOKIE_CODE_HOME` 推出。`checked` 事件只有 10 秒预算，两次 CLI 调用都在其内。
