@@ -70,3 +70,5 @@ node /path/to/artideck/integrations/cookie-code/src/cli.mjs install        # 等
 | `checked` | `cookie-code item list --thread <会话> --json` 取最近一张卡，再 `item link add <itemId> --kind thread --ref <会话> --note <url>` | 线程的卡指回产生它的线程，看板上能看到来源；线程没有卡时只查询不写入 |
 
 这些命令依赖 0.1.21 起内置的 `cookie-code item` 子命令；`--base-dir` 仍由 `COOKIE_CODE_HOME` 推出。`checked` 事件只有 10 秒预算，两次 CLI 调用都在其内。
+
+插件依赖 `context.cookieHome` 或环境变量 `COOKIE_CODE_HOME` 定位 Cookie Code 数据目录：两者都缺失时 CLI 回退到默认 home，卡片会静默落进默认数据目录，而不是当前会话所在的数据目录。
